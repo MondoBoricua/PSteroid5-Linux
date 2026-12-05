@@ -15,6 +15,23 @@ pilots share high scores, ships and the online world.
 
 Tested on PS5 Phat/BD, firmware 4.03.
 
+## Linux / SteamOS port (this fork)
+
+This fork adds a **native Linux build** of PSteroid5 for desktop Linux, the Steam Deck and SteamOS devices.
+It reuses the game code in `ps5/` unchanged and adds a Linux platform layer in `linux/`
+(SDL2 window, controller and audio, OpenGL renderer, the same online server as the PS5 build).
+
+- **Download:** `PSteroid5-x86_64.AppImage` from [Releases](../../releases). It needs no installed packages
+  (glibc 2.35 or newer). Make it executable and run it, or add it to Steam as a non-Steam game.
+- **Controls:** any controller SDL knows (Xbox, DualSense, Steam Input), mapped like the PS5 version; keyboard works too.
+- **Build from source:** see [linux/README.md](linux/README.md).
+
+All credit for the game goes to **futurepr0n** ([PSteroid5](https://github.com/futurepr0n/PSteroid5)) and the
+CSSteroids-2 browser game it ports. Linux port by **MT3K**. Licensed GPL-3.0-or-later like the original;
+bundled third-party licenses are listed in `linux/packaging/THIRD_PARTY_NOTICES.txt`.
+
+---
+
 ## Install
 Extract the release zip and copy the `PPSA77305` folder to `/data/homebrew/` (or `homebrew/` on a
 USB drive), then scan with [ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus).
