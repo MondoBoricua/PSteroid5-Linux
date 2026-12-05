@@ -26,6 +26,8 @@ Captured from the Linux build at 1920x1080.
 
 ## Requirements
 
+> **Windows:** a native Windows build is coming soon. Until then, Windows players can play the original browser version at https://asteroids.futurepr0n.com, on the same server.
+
 - x86_64 Linux with glibc 2.35 or newer (`ldd --version`). SteamOS 3.x, Steam Deck, Arch, Fedora, Ubuntu 22.04+ all qualify.
 - OpenGL 3.3 graphics (any Mesa or NVIDIA driver from the last decade).
 
