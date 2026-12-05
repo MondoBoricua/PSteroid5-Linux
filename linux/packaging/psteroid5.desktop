@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PSteroid5
+Comment=Native Linux vector Asteroids port of PSteroid5 / CSSteroids-2
+Exec=psteroid5
+Icon=psteroid5
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=asteroids;arcade;vector;shooter;cssteroids;

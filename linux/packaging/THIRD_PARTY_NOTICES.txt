@@ -1,0 +1,38 @@
+PSteroid5 (Linux port) - Third-Party Notices & Credits
+======================================================
+
+PSteroid5 Linux is a native Linux port of futurepr0n/PSteroid5 and CSSteroids-2,
+licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+See LICENSE / licenses/GPL-3.0.txt for the full licence text.
+
+Upstream & Reference Credits
+----------------------------
+- PSteroid5 (futurepr0n/PSteroid5): original native PS5 port, portable C++20
+  simulation, networking, ship editor, pattern designer, sound synthesizer and
+  vector artwork. Licensed under GPL-3.0-or-later.
+- CSSteroids-2 (futurepr0n/CSSteroids-2): original browser Asteroids game,
+  gameplay rules, ship format and live multiplayer/high-score server protocol.
+
+Bundled Third-Party Components
+------------------------------
+1. mbedTLS 3.6.2 (third_party/mbedtls)
+   License: Apache-2.0 OR GPL-2.0-or-later
+   See licenses/mbedtls-LICENSE.txt.
+
+2. Thruster Loop Audio (ps5/sounds/thrust_loop.wav)
+   Source: cut from thrusterFire_002.ogg in "Sci-Fi Sounds" by Kenney (www.kenney.nl)
+   License: Creative Commons Zero (CC0 1.0)
+   See licenses/sounds-CREDITS.txt.
+
+3. Simple DirectMedia Layer 2 (SDL2)
+   License: zlib License (https://libsdl.org/license.php)
+
+4. FreeType
+   License: FreeType License (FTL) OR GPL-2.0-or-later (https://freetype.org/license.html)
+
+5. Liberation Sans font (LiberationSans-Regular.ttf)
+   License: SIL Open Font License 1.1 (OFL-1.1)
+   See licenses/liberation-fonts-LICENSE.txt.
+
+6. AppImage Type 2 Runtime (AppImage/type2-runtime)
+   License: MIT License (https://github.com/AppImage/type2-runtime)

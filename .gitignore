@@ -1,5 +1,6 @@
 # Generated PS5 package and logs
 dist/
+linux/build/
 *.log
 __pycache__/
 deploy-logs/

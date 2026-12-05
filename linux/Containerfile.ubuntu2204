@@ -1,0 +1,81 @@
+FROM docker.io/library/ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        cmake \
+        curl \
+        file \
+        fonts-liberation \
+        libasound2-dev \
+        libdbus-1-dev \
+        libdecor-0-dev \
+        libdrm-dev \
+        libegl1-mesa-dev \
+        libfreetype-dev \
+        libgbm-dev \
+        libgl1-mesa-dev \
+        libibus-1.0-dev \
+        libpipewire-0.3-dev \
+        libpulse-dev \
+        libudev-dev \
+        libwayland-dev \
+        libx11-dev \
+        libxcursor-dev \
+        libxext-dev \
+        libxfixes-dev \
+        libxi-dev \
+        libxinerama-dev \
+        libxkbcommon-dev \
+        libxrandr-dev \
+        libxss-dev \
+        libxt-dev \
+        libxv-dev \
+        libxxf86vm-dev \
+        ninja-build \
+        openssl \
+        pkg-config \
+        python3 \
+        squashfs-tools \
+        wayland-protocols \
+    && rm -rf /var/lib/apt/lists/*
+
+# Build upstream SDL2 2.32.10 with dlopen-based backends (Wayland, X11, PipeWire, PulseAudio, ALSA)
+# so the bundled libSDL2-2.0.so.0 only links libc/libm and runs cleanly on SteamOS without distro deps.
+ARG SDL2_VERSION="2.32.10"
+ARG SDL2_URL="https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz"
+ARG SDL2_SHA256="5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165"
+
+RUN set -eux; \
+    cd /tmp; \
+    curl -fsSL "$SDL2_URL" -o SDL2.tar.gz; \
+    echo "${SDL2_SHA256}  SDL2.tar.gz" | sha256sum -c -; \
+    tar -xzf SDL2.tar.gz; \
+    cmake -S "SDL2-${SDL2_VERSION}" -B sdl2-build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr/local \
+        -DSDL_SHARED=ON \
+        -DSDL_STATIC=OFF \
+        -DSDL_TEST=OFF \
+        -DSDL_X11_SHARED=ON \
+        -DSDL_WAYLAND_SHARED=ON \
+        -DSDL_WAYLAND_LIBDECOR_SHARED=ON \
+        -DSDL_PIPEWIRE_SHARED=ON \
+        -DSDL_PULSEAUDIO_SHARED=ON \
+        -DSDL_ALSA_SHARED=ON \
+        -DSDL_KMSDRM_SHARED=ON; \
+    cmake --build sdl2-build --parallel; \
+    cmake --install sdl2-build; \
+    ldconfig; \
+    rm -rf /tmp/SDL2.tar.gz "/tmp/SDL2-${SDL2_VERSION}" /tmp/sdl2-build
+
+# Official AppImage Type 2 static runtime (x86_64) verified by SHA-256.
+ARG APPIMAGE_RUNTIME_URL="https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64"
+ARG APPIMAGE_RUNTIME_SHA256="617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
+
+RUN mkdir -p /usr/local/share/appimage \
+    && curl -fsSL "$APPIMAGE_RUNTIME_URL" -o /usr/local/share/appimage/runtime-x86_64 \
+    && echo "${APPIMAGE_RUNTIME_SHA256}  /usr/local/share/appimage/runtime-x86_64" | sha256sum -c - \
+    && chmod 755 /usr/local/share/appimage/runtime-x86_64
