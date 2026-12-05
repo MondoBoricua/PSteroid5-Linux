@@ -28,10 +28,13 @@ fi
 
 mkdir -p "$repo_root/dist"
 
-echo "==> Building PSteroid5 and AppImage inside $image_name"
+source_date_epoch="${SOURCE_DATE_EPOCH:-$(git -C "$repo_root" log -1 --format=%ct 2>/dev/null || date -u +%s)}"
+
+echo "==> Building PSteroid5 and AppImage inside $image_name (SOURCE_DATE_EPOCH=$source_date_epoch)"
 podman run --rm \
     -v "$repo_root:/src:Z" \
     -e PSTEROIDS_LIVE="${PSTEROIDS_LIVE:-}" \
+    -e APPIMAGE_EPOCH="$source_date_epoch" \
     "$image_name" \
     bash -euo pipefail -c '
 work=/tmp/psteroid5-appimage
@@ -79,6 +82,10 @@ cp -a /src/linux/packaging/THIRD_PARTY_NOTICES.txt "$appdir/usr/share/psteroid5/
 cp -a /src/third_party/mbedtls/LICENSE "$appdir/usr/share/psteroid5/licenses/mbedtls-LICENSE.txt"
 cp -a /src/ps5/sounds/CREDITS.txt "$appdir/usr/share/psteroid5/licenses/sounds-CREDITS.txt"
 cp -a /usr/local/share/licenses/SDL2/LICENSE.txt "$appdir/usr/share/psteroid5/licenses/SDL2-LICENSE.txt"
+cp -a /usr/share/doc/libfreetype6/copyright "$appdir/usr/share/psteroid5/licenses/freetype-LICENSE.txt"
+cp -a /usr/share/doc/libpng16-16/copyright "$appdir/usr/share/psteroid5/licenses/libpng-LICENSE.txt"
+cp -a /usr/share/doc/libbrotli1/copyright "$appdir/usr/share/psteroid5/licenses/brotli-LICENSE.txt"
+cp -a /usr/share/doc/zlib1g/copyright "$appdir/usr/share/psteroid5/licenses/zlib-LICENSE.txt"
 cp -a /usr/share/doc/fonts-liberation/copyright "$appdir/usr/share/psteroid5/licenses/liberation-fonts-LICENSE.txt"
 
 # 3. Verify dynamic dependencies and GLIBC <= 2.35 across binary and bundled libs
@@ -113,8 +120,11 @@ if max_ver > (2, 35):
     raise SystemExit(f"ERROR: GLIBC {max_str} exceeds 2.35 limit!")
 PY
 
-# 4. Pack Type 2 AppImage (static runtime + gzip squashfs)
-mksquashfs "$appdir" "$work/psteroid5.squashfs" -root-owned -noappend -comp gzip -no-progress >/dev/null
+# 4. Pack reproducible Type 2 AppImage (static runtime + gzip squashfs with fixed timestamps)
+env -u SOURCE_DATE_EPOCH mksquashfs "$appdir" "$work/psteroid5.squashfs" \
+    -root-owned -noappend -comp gzip \
+    -all-time "$APPIMAGE_EPOCH" -mkfs-time "$APPIMAGE_EPOCH" \
+    -no-progress >/dev/null
 cat /usr/local/share/appimage/runtime-x86_64 "$work/psteroid5.squashfs" > /src/dist/PSteroid5-x86_64.AppImage
 chmod 755 /src/dist/PSteroid5-x86_64.AppImage
 '

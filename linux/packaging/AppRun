@@ -2,4 +2,15 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+# Prefer native Wayland on Wayland desktops (e.g. Hyprland/NVIDIA, where XWayland GL
+# presentation can stall to ~1 FPS), while keeping SDL's default (X11) under gamescope.
+if [[ -z "${SDL_VIDEODRIVER:-}" && -n "${WAYLAND_DISPLAY:-}" && -z "${GAMESCOPE_WAYLAND_DISPLAY:-}" ]]; then
+    desktop_lc="${XDG_CURRENT_DESKTOP:-}"
+    desktop_lc="${desktop_lc,,}"
+    if [[ "$desktop_lc" != "gamescope" ]]; then
+        export SDL_VIDEODRIVER="wayland,x11"
+    fi
+fi
+
 exec "$HERE/usr/bin/psteroid5" "$@"

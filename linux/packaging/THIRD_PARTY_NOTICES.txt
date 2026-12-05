@@ -24,15 +24,29 @@ Bundled Third-Party Components
    License: Creative Commons Zero (CC0 1.0)
    See licenses/sounds-CREDITS.txt.
 
-3. Simple DirectMedia Layer 2 (SDL2)
+3. Simple DirectMedia Layer 2 (SDL2 2.32.10)
    License: zlib License (https://libsdl.org/license.php)
+   See licenses/SDL2-LICENSE.txt.
 
-4. FreeType
+4. FreeType (libfreetype.so.6)
    License: FreeType License (FTL) OR GPL-2.0-or-later (https://freetype.org/license.html)
+   See licenses/freetype-LICENSE.txt.
 
-5. Liberation Sans font (LiberationSans-Regular.ttf)
+5. libpng (libpng16.so.16)
+   License: libpng License (PNG Reference Library License v2)
+   See licenses/libpng-LICENSE.txt.
+
+6. Brotli (libbrotlidec.so.1, libbrotlicommon.so.1)
+   License: MIT License
+   See licenses/brotli-LICENSE.txt.
+
+7. zlib (libz.so.1)
+   License: zlib License
+   See licenses/zlib-LICENSE.txt.
+
+8. Liberation Sans font (LiberationSans-Regular.ttf)
    License: SIL Open Font License 1.1 (OFL-1.1)
    See licenses/liberation-fonts-LICENSE.txt.
 
-6. AppImage Type 2 Runtime (AppImage/type2-runtime)
+9. AppImage Type 2 Runtime (AppImage/type2-runtime)
    License: MIT License (https://github.com/AppImage/type2-runtime)

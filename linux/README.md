@@ -9,6 +9,7 @@ Licensed under **GPL-3.0-or-later** (see [../LICENSE](../LICENSE) and [packaging
 - **Zero changes to `ps5/`**: all 17 portable C++20 headers from `ps5/` (`asteroids_core.hpp`, `mmo_world.hpp`, `coop_lobby.hpp`, `net_http.hpp`, `socketio.hpp`, `server_api.hpp`, `score_store.hpp`, `ship_design.hpp`, `ship_editor.hpp`, `ship_render.hpp`, `pattern_design.hpp`, `editor_geometry.hpp`, `powerups.hpp`, `space_effects.hpp`, `sound.hpp`, `json_lite.hpp`, `ca_bundle.hpp`), `ps5/tls_config.h`, `ps5/tls_entropy.c`, `ps5/sounds/thrust_loop.wav`, `ps5/server.txt.example` and `ps5/sce_sys/icon0.png` are reused directly.
 - **Window, input & audio (`linux/src/platform.{hpp,cpp}`)**:
   - **SDL2** (`SDL_WINDOW_FULLSCREEN_DESKTOP` by default, `--windowed` optional, `F11`/`Alt+Enter` toggles fullscreen).
+  - **Video backend selection (`linux/packaging/AppRun`)**: on Wayland desktops where `WAYLAND_DISPLAY` is set and `gamescope` is not active (`GAMESCOPE_WAYLAND_DISPLAY` empty and `XDG_CURRENT_DESKTOP != gamescope`), `AppRun` defaults to `SDL_VIDEODRIVER=wayland,x11` if the user did not set `SDL_VIDEODRIVER`. This avoids XWayland + NVIDIA OpenGL presentation stalls (~1 FPS observed on Hyprland/XWayland) while preserving automatic fallback to X11 and keeping SDL2's default X11 path under SteamOS `gamescope`.
   - **Controllers**: `SDL_GameController` mapped 1:1 to the PS5 layout (Xbox, DualSense, DualShock 4, Steam Deck, Steam Input), including hot-plugging, DualSense touchpad support in the ship editor, and a guard against uninitialized `-32768` axes on non-gamepad HID bridges (such as ASUS handheld N-KEY devices). Optional keyboard bindings are also wired into the same logical pad state.
   - **Audio**: 48 kHz stereo `int16_t` SDL2 audio callback feeding `cssteroids::sound::Mixer` (`ps5/sound.hpp`) plus `thrust_loop.wav` (generated at build time by `linux/gen_thrust_pcm.py`). Prefers native `pipewire` when `SDL_AUDIODRIVER` is unset, falling back to SDL's default drivers.
   - **Signals**: ignores `SIGPIPE` so closed TCP/TLS sockets cannot terminate the process; preserves clean `SIGINT`/`SIGTERM` shutdown.
@@ -61,7 +62,7 @@ Requires `podman`.
 ./linux/build-appimage.sh
 ```
 
-This builds a reproducible Ubuntu 22.04 container image (`linux/Containerfile.ubuntu2204`, glibc 2.35) with upstream SDL2 2.32.10 compiled with dynamic (`dlopen`) Wayland/X11/PipeWire/PulseAudio/ALSA backends, compiles `psteroid5` with `-static-libstdc++ -static-libgcc`, runs the full host test suite inside the container, verifies `ldd` and `objdump -T | grep GLIBC_` (`<= 2.35`), and outputs:
+This builds a reproducible Ubuntu 22.04 container image (`linux/Containerfile.ubuntu2204`, glibc 2.35) with upstream SDL2 2.32.10 compiled with dynamic (`dlopen`) Wayland/X11/PipeWire/PulseAudio/ALSA backends, compiles `psteroid5` with `-static-libstdc++ -static-libgcc`, runs the full host test suite inside the container, bundles third-party license texts (`GPL-3.0`, `mbedTLS`, Kenney CC0 audio, `SDL2`, `FreeType`, `libpng`, `Brotli`, `zlib`, `Liberation Sans`), packs the SquashFS with fixed timestamps (`-all-time` and `-mkfs-time` from `SOURCE_DATE_EPOCH`, defaulting to the HEAD commit timestamp), verifies `ldd` and `objdump -T | grep GLIBC_` (`<= 2.35`), and outputs:
 
 - `dist/PSteroid5-x86_64.AppImage`
 - `dist/PSteroid5-x86_64.AppImage.sha256`
