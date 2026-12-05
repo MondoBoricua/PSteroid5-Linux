@@ -12,6 +12,18 @@ self-contained AppImage: no packages to install, no Proton.
 - Controllers through SDL (Xbox, DualSense, DualShock 4, Steam Deck, Steam Input), mapped like the PS5 version; keyboard too
 - Ship hangar and ship editor, online high scores
 
+## Screenshots
+
+Captured from the Linux build at 1920x1080.
+
+![Single player](docs/screenshots/linux/gameplay.png)
+
+| Main menu with the server high scores | Shared online world |
+| --- | --- |
+| ![Main menu](docs/screenshots/linux/menu.png) | ![Shared world](docs/screenshots/linux/shared-world.png) |
+| **Hangar: the public ship gallery** | **Ship designer** |
+| ![Hangar](docs/screenshots/linux/hangar.png) | ![Ship designer](docs/screenshots/linux/ship-editor.png) |
+
 ## Requirements
 
 - x86_64 Linux with glibc 2.35 or newer (`ldd --version`). SteamOS 3.x, Steam Deck, Arch, Fedora, Ubuntu 22.04+ all qualify.
